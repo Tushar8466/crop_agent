@@ -1,11 +1,11 @@
 import torch
-from dataset import CropDataset
+# from dataset import CropDataset
 from models import get_model
 from env import CropEnv
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-dataset = CropDataset("dataset/")
+# dataset = CropDataset("dataset/")
 model = get_model(len(dataset.classes)).to(device)
 model.load_state_dict(torch.load("model.pth", map_location=device))
 model.eval()
